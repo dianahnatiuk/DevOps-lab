@@ -1,0 +1,9 @@
+# НЕ окремий файл! Це фрагмент для вашого Application застосунку в argocd-apps/
+# (той, де repoURL -> devops-gitops і path: charts/devops-app).
+# Замініть наявний блок syncPolicy на цей:
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    retry:
+      limit: 5
+      backoff: {duration: 10s, factor: 2, maxDuration: 3m}
+    # якщо у вас вже є syncOptions (напр. CreateNamespace=true) - залишіть їх тут

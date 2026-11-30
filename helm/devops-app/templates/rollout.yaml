@@ -1,0 +1,22 @@
+{{- if .Values.rollout.enabled }}
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: {{ include "devops-app.fullname" . }}
+  labels:
+    {{- include "devops-app.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      {{- include "devops-app.selectorLabels" . | nindent 6 }}
+  template:
+    # ВСТАВТЕ СЮДИ блок "template:" (metadata + spec) з вашого Deployment
+    # БЕЗ ЗМІН (тільки відступи: усе під "template:" має бути на 4 пробіли).
+    # Додайте в env контейнера:
+    #   - name: APP_VERSION
+    #     value: {{ .Values.image.tag | quote }}
+  strategy:
+    {{- toYaml .Values.rollout.strategy | nindent 4 }}
+{{- end }}
